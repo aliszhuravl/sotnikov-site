@@ -56,3 +56,47 @@ for (const filter of filters) {
     empty.hidden = !cases.hidden;
   });
 }
+
+const caseDialog = document.querySelector('#case-dialog');
+const caseImage = caseDialog.querySelector('img');
+const caseHeading = caseDialog.querySelector('h2');
+const caseDescription = caseDialog.querySelector('p');
+
+document.querySelectorAll('[data-case]').forEach(button => {
+  button.addEventListener('click', () => {
+    const card = button.closest('.case');
+    const image = card.querySelector('img');
+    caseImage.src = image.currentSrc || image.src;
+    caseImage.alt = image.alt;
+    caseHeading.textContent = card.querySelector('h3').textContent;
+    caseDescription.textContent = card.querySelector('p').textContent;
+    caseDialog.showModal();
+  });
+});
+
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const targets = document.querySelectorAll([
+    'main .section-head', 'main .grid', 'main .gallery',
+    'main .story-grid', 'main .team-doctor', 'main .guide-intro',
+    'main .guide-grid', 'main details', 'main .subhead', 'main .filters'
+  ].join(', '));
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('reveal-pending');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px 32px' });
+
+  for (const target of targets) {
+    if (target.getBoundingClientRect().top < innerHeight) continue;
+    target.classList.add('reveal', 'reveal-pending');
+    observer.observe(target);
+  }
+  motionPreference.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    targets.forEach(target => target.classList.remove('reveal-pending'));
+  });
+}
