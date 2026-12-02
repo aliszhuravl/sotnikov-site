@@ -21,6 +21,11 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   const track = gallery.querySelector('.gallery-track');
   const cards = Array.from(track.children);
   const count = gallery.querySelector('[data-count]');
+  const total = document.createElement('span');
+  const current = document.createTextNode('');
+  total.className = 'gallery-total';
+  total.textContent = ` / ${cards.length}`;
+  count.replaceChildren(current, total);
   const [previous, next] = gallery.querySelectorAll('[data-step]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -28,7 +33,7 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
     if (!track.clientWidth) return;
     const right = track.scrollLeft + track.clientWidth;
     const visible = cards.filter(card => card.offsetLeft - track.offsetLeft < right - 8).length;
-    count.textContent = `${visible} / ${cards.length}`;
+    current.data = String(visible);
     previous.disabled = track.scrollLeft < 2;
     next.disabled = right >= track.scrollWidth - 2;
   }
