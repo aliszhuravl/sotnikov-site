@@ -212,7 +212,7 @@ h2 { font-size: clamp(2rem, 3.25vw, 3.8rem); letter-spacing: -.057em; }
   background: #232632; border-radius: 48px;
 }
 .interview img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.interview figcaption { position: absolute; inset: auto 0 0; text-align: center; padding: 38px 12px 19px; color: white; font-size: .9rem; background: linear-gradient(transparent, #141720); }
+.interview figcaption { position: absolute; inset: auto 0 0; text-align: center; padding: 38px 12px 19px; color: white; font: 500 .9rem/1.45 "Aktiv Grotesk Corp", var(--sans); background: linear-gradient(transparent, #141720); }
 .about .grid.cols-3 .card { background: white; }
 .operations { grid-auto-rows: clamp(220px, 21.3vw, 305px); }
 .operation { min-height: 0; }
@@ -324,7 +324,7 @@ a:not(.button):active { opacity: .7; }
 
 /* Typography and geometry measured from the 1440 px desktop export. */
 :root {
-  --serif: Oranienbaum, Georgia, serif;
+  --serif: "Kudryashev Headline Sans", Georgia, serif;
   --sans: Montserrat, Arial, sans-serif;
   --dark: #272836;
   font-family: var(--sans);
@@ -334,6 +334,7 @@ h1, h2, .subhead { letter-spacing: 0; }
 @media (min-width: 1360px) {
   h1 { font-size: 44px; line-height: 56px; }
   h2 { font-size: 48px; line-height: 60px; }
+  :is(#team, #education, #support, #faq, #guide, #blog) h2 { font-size: 45px; }
   .subhead { font-size: 32px; }
   .topbar { height: 85px; }
   .topbar nav { gap: 29px; }
