@@ -321,3 +321,88 @@ a:not(.button):active { opacity: .7; }
 @media (max-width: 440px) {
   h2 { font-size: clamp(1.63rem, 7.3vw, 2rem); overflow-wrap: break-word; }
 }
+
+/* Typography and geometry measured from the 1440 px desktop export. */
+:root {
+  --serif: Oranienbaum, Georgia, serif;
+  --sans: Montserrat, Arial, sans-serif;
+  --dark: #272836;
+  font-family: var(--sans);
+}
+h1, h2, .subhead { letter-spacing: 0; }
+#case-dialog h2 { font-family: var(--sans); }
+@media (min-width: 1360px) {
+  h1 { font-size: 44px; line-height: 56px; }
+  h2 { font-size: 48px; line-height: 60px; }
+  .subhead { font-size: 32px; }
+  .topbar { height: 85px; }
+  .topbar nav { gap: 29px; }
+  .top-contact { position: absolute; right: 6%; }
+  .topbar nav { position: absolute; left: 26%; }
+  .hero-inner { position: relative; min-height: 845px; display: block; padding: 238px 0 0; }
+  .hero-copy { max-width: 749px; margin-left: 3px; }
+  .hero-actions { gap: 17px; margin-left: -2px; }
+  .hero-actions .button { width: 283px; min-height: 63px; }
+  .hero-actions .price { width: 186px; padding-block: 4px; line-height: 1.28; }
+  .hero .specialties { font-size: 15px; margin: 17px 0 15px; }
+  .hero .quote { margin: 17px 0 28px; }
+  .credentials { position: absolute; bottom: 74px; left: 3px; }
+  .credentials span { display: grid; align-content: center; width: 241px; min-height: 78px; margin-right: 32px; padding-left: 18px; }
+  .section-head { grid-template-columns: 218px minmax(0, 1fr); margin-bottom: 48px; }
+  .eyebrow { gap: 20px; font-size: 13px; padding-top: 21px; }
+  .about { min-height: 822px; padding-top: 68px; }
+  .about-intro .section-head { grid-template-columns: 218px minmax(0, 1fr); }
+  .about .interview { width: 402px; height: 462px; margin: -266px 109px 57px 0; }
+  .about .grid.cols-3 .card { min-height: 135px; }
+  .about .grid.cols-4 .card { min-height: 136px; }
+  #operations { min-height: 901px; padding-top: 64px; padding-bottom: 71px; }
+  #operations .section-head { margin-bottom: 66px; }
+  .operations { grid-auto-rows: 308px; gap: 24px 31px; }
+  #results { min-height: 1011px; padding-top: 65px; padding-bottom: 65px; }
+  #results .section-head { margin-bottom: 53px; }
+  #results .filters { margin-bottom: 25px; }
+  .case img { aspect-ratio: 1; }
+  #team { position: relative; min-height: 830px; padding-top: 78px; }
+  #team .section-head { margin-bottom: 32px; }
+  #team .section-head p { max-width: 480px; }
+  .team-layout { grid-template-columns: 679px 512px; justify-content: space-between; gap: 24px; }
+  .team-layout .grid { width: 100%; gap: 34px; padding-bottom: 38px; }
+  .team-layout .grid .photo { min-height: 335px; }
+  .team-layout > .team-doctor { height: 650px; width: 100%; }
+  .team-layout > .team-doctor img { width: auto; height: 650px; aspect-ratio: 283 / 508; }
+  .team-layout { position: absolute; inset: auto max(5.55%, calc((100% - 1280px) / 2)) 0; }
+  .team-layout .grid .photo img { aspect-ratio: auto; height: 238px; }
+  .team-doctor::before { bottom: 56px; }
+  .team-doctor .photo-caption { width: 382px; min-height: 84px; margin-bottom: 60px; padding: 18px 30px; }
+  #awards { min-height: 594px; padding-top: 64px; }
+  #education { min-height: 1140px; padding-top: 88px; }
+  #education .grid { gap: 20px; }
+  #education .section-head { margin-bottom: 36px; }
+  #education .grid .card { min-height: 155px; padding: 20px; }
+  #education .card h3, #education .card p { font-size: .875rem; }
+  #science { min-height: 526px; padding-top: 86px; padding-bottom: 30px; }
+  #science .section-head { margin-bottom: 32px; }
+  #science .card h3 { font-size: .875rem; }
+  #stories { min-height: 882px; padding-top: 54px; }
+  .story-grid { grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(2, 276px); gap: 24px 32px; }
+  #support { min-height: 1243px; padding-top: 78px; padding-bottom: 70px; }
+  #support .section-head { margin-bottom: 51px; }
+  .support-grid, .managers { gap: 25px; }
+  .support-grid .card { min-height: 223px; }
+  .support-grid .photo { height: 100%; }
+  #faq { min-height: 748px; padding-top: 91px; padding-bottom: 20px; }
+  #faq .section-head { margin-bottom: 52px; }
+  #faq summary { min-height: 72px; }
+  #guide { min-height: 1409px; padding-top: 66px; }
+  #guide .guide-intro { min-height: 345px; align-items: center; padding: 40px; }
+  #guide .guide-grid { grid-template-rows: repeat(2, minmax(310px, auto)); }
+  #guide .guide-grid > :first-child { background-size: 100% auto; }
+  #reviews { min-height: 991px; padding-top: 67px; }
+  #review-track img { aspect-ratio: 405 / 576; }
+  #blog { min-height: 810px; padding-top: 65px; padding-bottom: 50px; }
+  #blog .section-head { margin-bottom: 27px; }
+  #blog .blog-card img { aspect-ratio: 296 / 212; }
+  footer { min-height: 566px; padding-top: 108px; }
+  .footer-grid { grid-template-columns: repeat(4, minmax(0,1fr)); margin-bottom: 74px; }
+  .footer-grid nav { gap: 21px; }
+}
