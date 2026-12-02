@@ -577,3 +577,45 @@ footer p { color: #f7f9fb; }
   .care-quote img { max-height: 300px; }
   .footer-book { justify-self: start; }
 }
+
+/* Finishing details verified against the full-height desktop export. */
+.operation::after { background: linear-gradient(165deg, #15151d70 0%, transparent 58%), linear-gradient(0deg,#15151d5c, transparent 37%); }
+.op-2 { background: #d7dadf; }
+.op-2 img { object-position: 50% 40%; }
+.op-2::after { background: linear-gradient(90deg, #5e687988, transparent 72%); }
+.operation h3, .operation p, .operation strong { text-shadow: 0 1px 5px #201c20c2; }
+#faq summary::after {
+  content: "";
+  flex: 0 0 24px;
+  height: 24px;
+  background: linear-gradient(var(--muted), var(--muted)) center / 100% 1px no-repeat,
+    linear-gradient(var(--muted), var(--muted)) center / 1px 100% no-repeat;
+}
+#faq details[open] summary::after { background-size: 100% 1px, 1px 0; }
+.guide-card-heading { display: flex; gap: 20px; align-items: start; border-bottom: 1px solid var(--separator); padding-bottom: 14px; margin-bottom: 18px; }
+.guide-card-heading > span { font: 400 48px/1 var(--serif); color: #806334; }
+.guide-grid .guide-card-heading h3 { margin: 0; padding: 4px 0 0; border: 0; font-size: 18px; font-weight: 500; }
+.guide-card-heading h3 small { display: block; margin: 4px 0 0; color: inherit; font-size: 14px; }
+.guide-grid dl { margin: 0; }
+.guide-grid dl > div + div { margin-top: 12px; }
+.guide-grid dt { font-weight: 600; font-size: 14px; }
+.guide-grid dd { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 3px 0 0; }
+.blog-card > div { display: flex; flex-direction: column; min-height: 168px; }
+.blog-author { display: flex; gap: 10px; align-items: center; padding-top: 11px; margin-top: auto; }
+.blog-author img { width: 42px; height: 42px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 28%; }
+.blog-author strong, .blog-author span { display: block; font-size: 12px; }
+.blog-author span { color: var(--muted); }
+.gallery-bar button:disabled { opacity: .48; }
+@media (min-width: 1360px) {
+  #results { padding-bottom: 44px; }
+  #awards { padding-bottom: 61px; }
+  #support { padding-bottom: 35px; }
+  #support .section-head { margin-bottom: 44px; }
+  .support-grid .card { padding-block: 22px; }
+  .team-layout > .team-doctor img { width: 84%; height: auto; max-height: 100%; object-fit: cover; object-position: center top; }
+  .team-doctor .photo-caption { min-height: 84px; }
+  #reviews .section-head { margin-bottom: 42px; }
+  #reviews { padding-bottom: 65px; }
+  #education .card h3 { font-weight: 400; }
+  #blog .blog-card .blog-author img { aspect-ratio: 1; }
+}
